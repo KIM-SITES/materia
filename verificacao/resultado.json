@@ -1,0 +1,46 @@
+{
+  "navegador": "Chromium 159.0.8154.6",
+  "resolucoes": [
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1280,
+      800
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      360,
+      800
+    ]
+  ],
+  "verificacoes": [
+    "axe-core WCAG A/AA (2.0 e 2.1), 1440 px — zero violações detectadas na página inicial.",
+    "1440 × 900 — primeira dobra, âncoras, embalagens, fichas, reversibilidade e largura.",
+    "1920 × 1080 — primeira dobra, âncoras, embalagens, fichas, reversibilidade e largura.",
+    "1280 × 800 — primeira dobra, âncoras, embalagens, fichas, reversibilidade e largura.",
+    "768 × 1024 — primeira dobra, âncoras, embalagens, fichas, reversibilidade e largura.",
+    "axe-core WCAG A/AA (2.0 e 2.1), 390 px — zero violações detectadas na página inicial.",
+    "390 × 844 — primeira dobra, âncoras, embalagens, fichas, reversibilidade e largura.",
+    "360 × 800 — primeira dobra, âncoras, embalagens, fichas, reversibilidade e largura.",
+    "movimento reduzido — link de salto, três produtos, fichas nativas por teclado.",
+    "JavaScript desativado — link de salto, três produtos, fichas nativas por teclado.",
+    "Três downloads GLB e validação glTF 2.0 — zero erros e zero avisos.",
+    "firefox 159.0 — menu, seleção e ficha com toque simulado.",
+    "webkit 27.2 — menu, seleção e ficha com toque simulado.",
+    "Menu móvel com Enter e Escape, seleção de link no menu, link direto e redimensionamento.",
+    "Sem erros de console, exceções de página, respostas HTTP 4xx/5xx ou solicitações a domínios externos nos fluxos testados."
+  ]
+}

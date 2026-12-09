@@ -1,0 +1,72 @@
+---
+import '../styles/site.css';
+import { products, number } from '../data/products';
+const nav = [{url:'#colecao',name:'Coleção'}, {url:'#texturas',name:'Texturas'}, {url:'#ritual',name:'Ritual'}];
+const title = 'MATÉRIA — O cuidado ganha forma';
+const description = 'Conheça FLUIR, ESSÊNCIA e MANTO. Uma coleção conceitual de skincare assinada por Joaquim Moura, entre óleo, sérum e creme.';
+const host = import.meta.env.SITE_URL || (import.meta.env.VERCEL_PROJECT_PRODUCTION_URL && 'https://' + import.meta.env.VERCEL_PROJECT_PRODUCTION_URL);
+const share = host ? new URL('/imagens/colecao-social.jpg', host).href : '/imagens/colecao-social.jpg';
+---
+<!doctype html>
+<html lang="pt-BR" data-type="product">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title><meta name="description" content={description}/>
+  <meta name="theme-color" content="#f8f4ec"/><meta name="page-type" content="product"/><meta name="site-kind" content="other"/>
+  <meta property="og:type" content="website"/><meta property="og:locale" content="pt_BR"/>
+  <meta property="og:title" content={title}/><meta property="og:description" content={description}/>
+  <meta property="og:image" content={share}/><meta property="og:image:alt" content="Coleção MATÉRIA de óleo, sérum e creme."/>
+  <meta name="twitter:card" content="summary_large_image"/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+</head>
+<body id="inicio">
+  <a class="skip" href="#principal">Pular para o conteúdo</a>
+  <header class="mast">
+    <a class="mark" href="#inicio" aria-label="MATÉRIA, início">MATÉRIA</a>
+    <nav class="desktop-nav" aria-label="Principal">{nav.map(n => <a href={n.url}>{n.name}</a>)}</nav>
+    <a class="about-link" href="#sobre">Sobre o projeto <span aria-hidden="true">↗</span></a>
+    <details class="menu"><summary>Menu <i aria-hidden="true"></i></summary><nav aria-label="Menu móvel">{[...nav,{url:'#sobre',name:'Sobre o projeto'}].map(n => <a href={n.url}>{n.name}</a>)}</nav></details>
+  </header>
+  <main id="principal">
+    <section class="hero" aria-labelledby="conceito">
+      <picture class="hero-photo">
+        <source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="/imagens/campanha-retrato.webp"/>
+        <img src="/imagens/campanha.webp" width="1984" height="1024" fetchpriority="high" alt="FLUIR repousa sobre uma lâmina de óleo dourado. A luz atravessa o vidro âmbar."/>
+      </picture>
+      <img class="oil-reveal" src="/imagens/textura-fluir.webp" alt="" aria-hidden="true" loading="lazy"/>
+      <div class="hero-copy">
+        <p class="eyebrow ruled">Skincare sensorial</p>
+        <h1 id="conceito">O cuidado<br/>ganha <em>forma.</em></h1>
+        <p class="intro">Óleo, sérum e creme. Três texturas para<br class="desk-break"/> um ritual de pele.</p>
+        <a class="button" href="#colecao">Conheça a coleção <span aria-hidden="true">↘</span></a>
+      </div>
+      <a class="hero-note" href="#fluir"><span class="small-index">01 / 03</span><span>Fluir</span><span class="hairline"></span><span>Óleo de limpeza facial</span></a>
+    </section>
+    <nav class="specimens" aria-label="Índice de produtos"><p class="eyebrow">Índice da coleção</p>
+      {products.map((p,i)=><a class="specimen" href={'#'+p.id}><img src={'/imagens/textura-'+p.id+'.webp'} alt="" width="42" height="42"/><span><small>{number(i)} / {p.material}</small><b>{p.name}</b></span><span class="index-arr" aria-hidden="true">↗</span></a>)}
+    </nav>
+    <section id="colecao" aria-labelledby="ctitle">
+      <div class="collection-heading"><p class="eyebrow ruled">A coleção</p><h2 id="ctitle">Matéria em <em>três estados.</em></h2></div>
+      <nav class="product-nav" aria-label="Selecionar produto">{products.map((p,i)=><a data-select={p.id} href={'#'+p.id}><small>{number(i)}</small> {p.name}</a>)}</nav>
+      <div class="journey">
+        <div class="visual" aria-hidden="true">{products.map(p=><div class={'scene scene-'+p.id}><img class="surface" src={'/imagens/textura-'+p.id+'.webp'} alt="" loading="lazy"/><img class="bottle" src={'/imagens/'+p.id+'.webp'} alt="" loading="lazy"/></div>)}</div>
+        <div class="chapters">{products.map((p,i)=><article id={p.id} class={'chapter chapter-'+p.id} aria-labelledby={'title-'+p.id}>
+          <img class="fallback-product" src={'/imagens/'+p.id+'.webp'} alt={p.alt} loading="lazy"/>
+          <div class="chapter-copy"><p class="eyebrow ruled">{p.material} · {number(i)} / 03</p>
+            <h3 id={'title-'+p.id}>{p.name}</h3><p class="category">{p.category} <span> / </span> {p.amount}</p>
+            <p class="description">{p.description}</p><details class="product-info"><summary>Sobre a embalagem <span aria-hidden="true"></span></summary><p>{p.package} {p.detail}</p><a class="model-link" href={'/modelos/'+p.id+'.glb'} download>Baixar modelo 3D <small>GLB ↓</small></a></details>
+          </div></article>)}</div>
+      </div>
+    </section>
+    <section class="atlas" id="texturas" aria-labelledby="atlas-title"><div class="section-lead"><p class="eyebrow ruled">Atlas de texturas</p><h2 id="atlas-title">A textura, <em>de perto.</em></h2></div>
+      <div class="samples">{products.map((p,i)=><a href={'#'+p.id} class="sample"><div class="macro-frame"><img src={'/imagens/textura-'+p.id+'.webp'} alt={p.macro} loading="lazy" width="510" height="1024"/></div><div class="sample-caption"><small>{number(i)} / {p.name}</small><b>{p.feel}</b><span aria-hidden="true">↗</span></div></a>)}</div>
+    </section>
+    <section class="ritual" id="ritual" aria-labelledby="ritual-title"><div class="portrait"><img src="/imagens/ritual.webp" alt="De olhos fechados, uma mulher repousa os dedos sobre a bochecha e o queixo." loading="lazy" width="820" height="1230"/></div>
+      <div class="ritual-copy"><p class="eyebrow ruled">O ritual</p><h2 id="ritual-title">O tempo<br/>do <em>toque.</em></h2>
+        <ol>{products.map((p,i)=><li><a href={'#'+p.id}><small>{number(i)}</small><div><strong>{p.action}</strong><p>{p.gesture}</p></div><span aria-hidden="true">↗</span></a></li>)}</ol>
+      </div>
+    </section>
+    <section class="closing"><img src="/imagens/colecao.webp" alt="FLUIR, ESSÊNCIA e MANTO reunidos sobre uma base de argila." width="1536" height="1024" loading="lazy"/><div><p class="eyebrow ruled">MATÉRIA / Coleção 01</p><h2>O ritual<br/><em>completo.</em></h2><a class="text-link" href="#colecao">Revisitar a coleção <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer id="sobre"><div><a class="mark" href="#inicio" aria-label="MATÉRIA, voltar ao início">MATÉRIA</a><p>Marca fictícia de skincare. Projeto demonstrativo<br class="desk-break"/> de design e desenvolvimento por <strong>Joaquim Moura.</strong></p></div><nav aria-label="Rodapé">{nav.map(n=><a href={n.url}>{n.name}</a>)}<a href="#inicio">Voltar ao início ↑</a></nav></footer>
+  <script>import '../scripts/experience';</script>
+</body></html>
